@@ -21,13 +21,13 @@ jobs:
           run: echo "DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
 
         - name: Build image only
-          uses: docker/build-push-action@v6
+          uses: docker/build-push-action@v7
           with:
             context: .
             push: false
 
         - name: Save the artifacts for this Docker build
-          uses: actions/upload-artifact@v4
+          uses: actions/upload-artifact@v7
           with:
             name: builds
             path: build/

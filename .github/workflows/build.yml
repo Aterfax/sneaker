@@ -14,7 +14,7 @@ jobs:
                 go-version: 'stable'
             - uses: actions/setup-node@v6
               with:
-                node-version: 18
+                node-version: 20
                 cache: 'npm'     
             - run: ./build.sh
             - name: Validate Sneaker stack

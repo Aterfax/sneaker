@@ -666,11 +666,11 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
       fpsOnInteracting: 60,
       attribution: null,
       baseLayer: new maptalks.TileLayer("base", {
-        urlTemplate: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        urlTemplate: "https://tile.opentopomap.org/{z}/{x}/{y}.png",
         maxCacheSize: 2048,
         hitDetect: false,
         attribution:
-          '&copy; <a href="https://www.arcgis.com">ESRI</a>',
+          '&copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA), &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }),
       layers: [
         new maptalks.VectorLayer("airports", [], {

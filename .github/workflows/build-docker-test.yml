@@ -24,7 +24,9 @@ jobs:
             cache: 'npm'
 
         - name: Validate Sneaker stack
-          run: ./scripts/validate_local.sh
+          run: |
+            yarn
+            ./scripts/validate_local.sh
 
         - name: Set up Docker Buildx
           id: buildx

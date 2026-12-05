@@ -42,7 +42,7 @@
     ]
   },
   "devDependencies": {
-    "@babel/core": "^7.24.3",
+    "@babel/core": "^7.29.6",
     "@babel/plugin-transform-flow-strip-types": "^7.24.6",
     "@babel/plugin-transform-react-inline-elements": "^7.24.7",
     "@babel/plugin-transform-react-jsx": "^7.24.7",

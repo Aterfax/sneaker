@@ -17,6 +17,8 @@ jobs:
                 node-version: 18
                 cache: 'npm'     
             - run: ./build.sh
+            - name: Validate Sneaker stack
+              run: ./scripts/validate_local.sh
             - uses: actions/upload-artifact@v7
               with:
                 name: builds

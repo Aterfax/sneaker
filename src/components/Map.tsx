@@ -14,6 +14,10 @@ import { DCSMap } from "../dcs/maps/DCSMap";
 import { useKeyPress } from "../hooks/useKeyPress";
 import useRenderGeometry from "../hooks/useRenderGeometry";
 import useRenderGroundUnit from "../hooks/useRenderGroundUnits";
+import {
+  buildEsriBaseLayer,
+  getEsriLayerConfigKey,
+} from "../layers/esriLayers";
 import { alertStore } from "../stores/AlertStore";
 import { serverStore, setSelectedEntityId } from "../stores/ServerStore";
 import { settingsStore } from "../stores/SettingsStore";
@@ -557,6 +561,7 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
   const entityInfoPanel: MutableRefObject<maptalks.control.Panel | null> =
     useRef(null);
   const selectedCircle: MutableRefObject<maptalks.Circle | null> = useRef(null);
+  const baseLayerKeyRef: MutableRefObject<string | null> = useRef(null);
   const [zoom, setZoom] = useState<number>(8);
 
   const [drawBraaStart, setDrawBraaStart] = useState<
@@ -652,6 +657,13 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
       content: renderToString(<div></div>),
     });
 
+    const initialMapSettings = settingsStore.getState().map;
+    baseLayerKeyRef.current = getEsriLayerConfigKey(
+      initialMapSettings.baseLayer,
+      initialMapSettings.showLabelsOverlay,
+      initialMapSettings.showRoadsOverlay
+    );
+
     map.current = new maptalks.Map(mapContainer.current, {
       hitDetect: false,
       panAnimation: false,
@@ -665,13 +677,11 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
       seamlessZoom: true,
       fpsOnInteracting: 60,
       attribution: null,
-      baseLayer: new maptalks.TileLayer("base", {
-        urlTemplate: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-        maxCacheSize: 2048,
-        hitDetect: false,
-        attribution:
-          '&copy; <a href="https://www.arcgis.com">ESRI</a>',
-      }),
+      baseLayer: buildEsriBaseLayer(
+        initialMapSettings.baseLayer,
+        initialMapSettings.showLabelsOverlay,
+        initialMapSettings.showRoadsOverlay
+      ),
       layers: [
         new maptalks.VectorLayer("airports", [], {
           hitDetect: false,
@@ -771,6 +781,30 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
       map.current!.getLayer("track-name").show();
     }
   }, [map, settings]);
+
+  useEffect(() => {
+    if (!map.current) return;
+    const nextLayerKey = getEsriLayerConfigKey(
+      settings.map.baseLayer,
+      settings.map.showLabelsOverlay,
+      settings.map.showRoadsOverlay
+    );
+    if (baseLayerKeyRef.current === nextLayerKey) {
+      return;
+    }
+    baseLayerKeyRef.current = nextLayerKey;
+    map.current.setBaseLayer(
+      buildEsriBaseLayer(
+        settings.map.baseLayer,
+        settings.map.showLabelsOverlay,
+        settings.map.showRoadsOverlay
+      )
+    );
+  }, [
+    settings.map.baseLayer,
+    settings.map.showLabelsOverlay,
+    settings.map.showRoadsOverlay,
+  ]);
 
   // Configure airports
   useEffect(() => {

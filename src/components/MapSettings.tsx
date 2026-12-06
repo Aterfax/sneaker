@@ -1,6 +1,11 @@
 import classNames from "classnames";
 import React from "react";
 import { BiCheckbox, BiCheckboxChecked } from "react-icons/bi";
+import {
+  ESRI_BASE_LAYERS,
+  EsriBaseLayerId,
+  resolveEsriBaseLayer,
+} from "../layers/esriLayers";
 import { serverStore } from "../stores/ServerStore";
 import { GroundUnitMode, settingsStore } from "../stores/SettingsStore";
 
@@ -154,6 +159,33 @@ export function MapSettings(): JSX.Element {
             >
               Enemy (JTAC-Mode)
             </option>
+          </select>
+        </label>
+        <label className="flex flex-row items-center">
+          <div className="flex flex-col">
+            <h3 className="font-bold select-none">ESRI Base Map Layer</h3>
+            <p className="text-sm text-gray-700 select-none">
+              Select the ESRI base map style. Also available from the top-right
+              Layers toggle.
+            </p>
+          </div>
+          <select
+            value={resolveEsriBaseLayer(mapSettings.baseLayer).id}
+            className="form-select ml-auto border rounded-sm p-2 border-gray-400"
+            onChange={(e) => {
+              settingsStore.setState({
+                map: {
+                  ...mapSettings,
+                  baseLayer: e.target.value as EsriBaseLayerId,
+                },
+              });
+            }}
+          >
+            {ESRI_BASE_LAYERS.map((layer) => (
+              <option key={layer.id} value={layer.id}>
+                {layer.name}
+              </option>
+            ))}
           </select>
         </label>
       </div>

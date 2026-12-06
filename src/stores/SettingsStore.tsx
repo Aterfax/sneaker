@@ -1,4 +1,5 @@
 import create from "zustand";
+import { DEFAULT_ESRI_BASE_LAYER, EsriBaseLayerId } from "../layers/esriLayers";
 
 export enum GroundUnitMode {
   FRIENDLY = "friendly",
@@ -11,21 +12,36 @@ export type SettingsStoreData = {
     showTrackLabels?: boolean;
     trackTrailLength?: number;
     groundUnitMode?: GroundUnitMode;
+    baseLayer?: EsriBaseLayerId;
+    showLabelsOverlay?: boolean;
+    showRoadsOverlay?: boolean;
   };
+};
+
+const DEFAULT_MAP_SETTINGS: SettingsStoreData["map"] = {
+  showTrackIcons: true,
+  showTrackLabels: true,
+  trackTrailLength: 9,
+  groundUnitMode: GroundUnitMode.ENEMY,
+  baseLayer: DEFAULT_ESRI_BASE_LAYER,
+  showLabelsOverlay: false,
+  showRoadsOverlay: false,
 };
 
 export const settingsStore = create<SettingsStoreData>(() => {
   const localData = localStorage.getItem("settings");
   if (localData) {
-    return JSON.parse(localData) as SettingsStoreData;
+    const parsed = JSON.parse(localData) as SettingsStoreData;
+    return {
+      ...parsed,
+      map: {
+        ...DEFAULT_MAP_SETTINGS,
+        ...parsed.map,
+      },
+    };
   }
   return {
-    map: {
-      showTrackIcons: true,
-      showTrackLabels: true,
-      trackTrailLength: 9,
-      groundUnitMode: GroundUnitMode.ENEMY,
-    },
+    map: { ...DEFAULT_MAP_SETTINGS },
   };
 });
 

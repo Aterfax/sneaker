@@ -11,6 +11,7 @@ import {
 } from "../stores/TrackStore";
 import { Entity } from "../types/entity";
 import DrawConsoleTab from "./DrawConsoleTab";
+import LayersConsoleTab from "./LayersConsoleTab";
 
 function WatchTab({ map }: { map: maptalks.Map }) {
   const trackState = trackStore((state) => state);
@@ -161,15 +162,19 @@ export function Console({
   map: maptalks.Map;
 }) {
   const [selectedTab, setSelectedTab] = useState<
-    null | "search" | "watch" | "draw"
+    null | "search" | "watch" | "draw" | "layers"
   >(null);
+
+  const toggleTab = (tab: "search" | "watch" | "draw" | "layers") => {
+    setSelectedTab((prev) => (prev === tab ? null : tab));
+  };
 
   return (
     <div className="m-2 absolute flex flex-col bg-gray-200 border border-gray-500 shadow select-none rounded-sm right-0 max-w-3xl max-h-96 overflow-x-auto no-scrollbar">
       <div className="bg-gray-300 text-sm p-2 flex flex-row gap-2">
         <div>
           <button
-            onClick={() => setSelectedTab("search")}
+            onClick={() => toggleTab("search")}
             className={classNames(
               "border bg-blue-100 border-blue-300 p-1 rounded-sm shadow-sm",
               { "bg-blue-200": selectedTab === "search" }
@@ -180,7 +185,7 @@ export function Console({
         </div>
         <div>
           <button
-            onClick={() => setSelectedTab("watch")}
+            onClick={() => toggleTab("watch")}
             className={classNames(
               "border bg-blue-100 border-blue-300 p-1 rounded-sm shadow-sm",
               { "bg-blue-200": selectedTab === "watch" }
@@ -191,13 +196,24 @@ export function Console({
         </div>
         <div>
           <button
-            onClick={() => setSelectedTab("draw")}
+            onClick={() => toggleTab("draw")}
             className={classNames(
               "border bg-blue-100 border-blue-300 p-1 rounded-sm shadow-sm",
               { "bg-blue-200": selectedTab === "draw" }
             )}
           >
             Draw
+          </button>
+        </div>
+        <div>
+          <button
+            onClick={() => toggleTab("layers")}
+            className={classNames(
+              "border bg-blue-100 border-blue-300 p-1 rounded-sm shadow-sm",
+              { "bg-blue-200": selectedTab === "layers" }
+            )}
+          >
+            Layers
           </button>
         </div>
         <div className="ml-auto flex flex-row gap-2">
@@ -226,6 +242,7 @@ export function Console({
       {selectedTab === "search" && <SearchTab map={map} />}
       {selectedTab === "watch" && <WatchTab map={map} />}
       {selectedTab === "draw" && <DrawConsoleTab map={map} />}
+      {selectedTab === "layers" && <LayersConsoleTab />}
     </div>
   );
 }

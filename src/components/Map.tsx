@@ -17,6 +17,7 @@ import useRenderGroundUnit from "../hooks/useRenderGroundUnits";
 import {
   buildEsriBaseLayer,
   getEsriLayerConfigKey,
+  isLightEsriBaseLayer,
 } from "../layers/esriLayers";
 import { alertStore } from "../stores/AlertStore";
 import { serverStore, setSelectedEntityId } from "../stores/ServerStore";
@@ -61,6 +62,39 @@ function pruneLayer(
   }
 }
 
+function getFacilityLabelStyle(isLight: boolean) {
+  return {
+    boxStyle: {
+      padding: [2, 2],
+      horizontalAlignment: "left",
+      symbol: {
+        markerType: "square",
+        markerFill: isLight ? "#4B5563" : "black",
+        markerFillOpacity: isLight ? 0.75 : 0,
+        markerLineColor: "#6B7280",
+        markerLineWidth: isLight ? 1 : 0,
+        textHorizontalAlignment: "center",
+        textDy: -25,
+      },
+    },
+    textSymbol: {
+      textFaceName: FONT_FAMILY,
+      textFill: "white",
+      textOpacity: isLight ? 0.95 : 0.5,
+      textSize: 10,
+    },
+  };
+}
+
+function getTrackLabelPalette(isLight: boolean) {
+  return {
+    nameFillOpacity: isLight ? 0.8 : 0.5,
+    altFill: isLight ? "#BE185D" : "#FFC0CB",
+    speedFill: isLight ? "#C2410C" : "orange",
+    vertFill: isLight ? "#047857" : "#6EE7B7",
+  };
+}
+
 function MapRadarTracks({
   map,
   selectedEntityId,
@@ -75,6 +109,8 @@ function MapRadarTracks({
 
   useEffect(() => {
     const settings = settingsStore.getState();
+    const isLightBase = isLightEsriBaseLayer(settings.map.baseLayer);
+    const trackPalette = getTrackLabelPalette(isLightBase);
     const entities = serverStore.getState().entities;
     const tracks = trackStore.getState().tracks;
 
@@ -177,7 +213,7 @@ function MapRadarTracks({
             symbol: {
               markerType: "square",
               markerFill: "#4B5563",
-              markerFillOpacity: 0.5,
+              markerFillOpacity: trackPalette.nameFillOpacity,
               markerLineColor: color,
               textHorizontalAlignment: "right",
               textDx: 20,
@@ -250,7 +286,7 @@ function MapRadarTracks({
           },
           textSymbol: {
             textFaceName: FONT_FAMILY,
-            textFill: "#FFC0CB",
+            textFill: trackPalette.altFill,
             textSize: 12,
           },
         });
@@ -287,7 +323,7 @@ function MapRadarTracks({
           },
           textSymbol: {
             textFaceName: FONT_FAMILY,
-            textFill: "orange",
+            textFill: trackPalette.speedFill,
             textSize: 12,
           },
         });
@@ -320,7 +356,7 @@ function MapRadarTracks({
           },
           textSymbol: {
             textFaceName: FONT_FAMILY,
-            textFill: "#6EE7B7",
+            textFill: trackPalette.vertFill,
             textSize: 12,
           },
         });
@@ -806,6 +842,57 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
     settings.map.showRoadsOverlay,
   ]);
 
+  const isLightBaseLayer = isLightEsriBaseLayer(settings.map.baseLayer);
+
+  useEffect(() => {
+    if (!map.current) return;
+    const facilityStyle = getFacilityLabelStyle(isLightBaseLayer);
+    const trackPalette = getTrackLabelPalette(isLightBaseLayer);
+
+    for (const layerId of ["airports", "farp-name"]) {
+      const layer = map.current.getLayer(layerId) as maptalks.VectorLayer;
+      for (const geo of layer.getGeometries()) {
+        if (geo instanceof maptalks.Label) {
+          geo.setBoxStyle(facilityStyle.boxStyle);
+          geo.setTextSymbol(facilityStyle.textSymbol);
+        }
+      }
+    }
+
+    const nameLayer = map.current.getLayer("track-name") as maptalks.VectorLayer;
+    for (const geo of nameLayer.getGeometries()) {
+      if (geo instanceof maptalks.Label) {
+        const style: any = geo.getBoxStyle();
+        if (style?.symbol) {
+          geo.setBoxStyle({
+            ...style,
+            symbol: {
+              ...style.symbol,
+              markerFillOpacity: trackPalette.nameFillOpacity,
+            },
+          });
+        }
+      }
+    }
+
+    const telemetryLayers: Array<[string, string]> = [
+      ["track-altitude", trackPalette.altFill],
+      ["track-speed", trackPalette.speedFill],
+      ["track-verticalvelo", trackPalette.vertFill],
+    ];
+    for (const [layerId, textFill] of telemetryLayers) {
+      const layer = map.current.getLayer(layerId) as maptalks.VectorLayer;
+      for (const geo of layer.getGeometries()) {
+        if (geo instanceof maptalks.Label) {
+          geo.setTextSymbol({
+            ...geo.getTextSymbol(),
+            textFill,
+          });
+        }
+      }
+    }
+  }, [isLightBaseLayer]);
+
   // Configure airports
   useEffect(() => {
     if (!map.current) return;
@@ -818,6 +905,10 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
       colorMode: colorMode,
     }).toDataURL();
 
+    const facilityStyle = getFacilityLabelStyle(
+      isLightEsriBaseLayer(settingsStore.getState().map.baseLayer)
+    );
+
     for (const airport of dcsMap.airports) {
       const airportLabel = new maptalks.Label(
         `${airport.name}`,
@@ -826,24 +917,8 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
           draggable: false,
           visible: true,
           editable: false,
-          boxStyle: {
-            padding: [2, 2],
-            horizontalAlignment: "left",
-            symbol: {
-              markerType: "square",
-              markerFill: "black",
-              markerFillOpacity: 0,
-              markerLineWidth: 0,
-              textHorizontalAlignment: "center",
-              textDy: -25,
-            },
-          },
-          textSymbol: {
-            textFaceName: FONT_FAMILY,
-            textFill: "white",
-            textOpacity: 0.5,
-            textSize: 10,
-          },
+          boxStyle: facilityStyle.boxStyle,
+          textSymbol: facilityStyle.textSymbol,
         }
       );
       layer.addGeometry(airportLabel);
@@ -1043,6 +1118,10 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
       colorMode: colorMode,
     }).toDataURL();
 
+    const facilityStyle = getFacilityLabelStyle(
+      isLightEsriBaseLayer(settingsStore.getState().map.baseLayer)
+    );
+
     for (const [_, farp] of farps) {
       let farpNameGeo = farpNameLayer.getGeometryById(
         farp.id
@@ -1058,24 +1137,8 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
             draggable: false,
             visible: true,
             editable: false,
-            boxStyle: {
-              padding: [2, 2],
-              horizontalAlignment: "left",
-              symbol: {
-                markerType: "square",
-                markerFill: "black",
-                markerFillOpacity: 0,
-                markerLineWidth: 0,
-                textHorizontalAlignment: "center",
-                textDy: -25,
-              },
-            },
-            textSymbol: {
-              textFaceName: FONT_FAMILY,
-              textFill: "white",
-              textOpacity: 0.5,
-              textSize: 10,
-            },
+            boxStyle: facilityStyle.boxStyle,
+            textSymbol: facilityStyle.textSymbol,
           }
         );
         farpNameLayer.addGeometry(farpNameGeo);

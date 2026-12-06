@@ -13,6 +13,7 @@ export type EsriBaseLayerDef = {
   id: EsriBaseLayerId;
   name: string;
   description: string;
+  isLight: boolean;
   urlTemplate: string;
   maxAvailableZoom: number;
   referenceUrlTemplate: string;
@@ -34,6 +35,7 @@ export const ESRI_BASE_LAYERS: Array<EsriBaseLayerDef> = [
     id: "dark-gray",
     name: "Dark Gray",
     description: "ESRI Dark Gray Canvas",
+    isLight: false,
     urlTemplate:
       "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
     maxAvailableZoom: 16,
@@ -45,6 +47,7 @@ export const ESRI_BASE_LAYERS: Array<EsriBaseLayerDef> = [
     id: "light-gray",
     name: "Light Gray",
     description: "ESRI Light Gray Canvas",
+    isLight: true,
     urlTemplate:
       "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
     maxAvailableZoom: 16,
@@ -56,6 +59,7 @@ export const ESRI_BASE_LAYERS: Array<EsriBaseLayerDef> = [
     id: "imagery",
     name: "Satellite",
     description: "ESRI World Imagery",
+    isLight: false,
     urlTemplate:
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     maxAvailableZoom: 18,
@@ -66,6 +70,7 @@ export const ESRI_BASE_LAYERS: Array<EsriBaseLayerDef> = [
     id: "topo",
     name: "Topographic",
     description: "ESRI World Topographic Map",
+    isLight: true,
     urlTemplate:
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
     maxAvailableZoom: 18,
@@ -76,6 +81,7 @@ export const ESRI_BASE_LAYERS: Array<EsriBaseLayerDef> = [
     id: "streets",
     name: "Streets",
     description: "ESRI World Street Map",
+    isLight: true,
     urlTemplate:
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
     maxAvailableZoom: 18,
@@ -86,6 +92,7 @@ export const ESRI_BASE_LAYERS: Array<EsriBaseLayerDef> = [
     id: "terrain",
     name: "Terrain",
     description: "ESRI World Shaded Relief",
+    isLight: true,
     urlTemplate:
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",
     maxAvailableZoom: 13,
@@ -96,6 +103,7 @@ export const ESRI_BASE_LAYERS: Array<EsriBaseLayerDef> = [
     id: "natgeo",
     name: "NatGeo",
     description: "ESRI National Geographic World Map",
+    isLight: true,
     urlTemplate:
       "https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}",
     maxAvailableZoom: 16,
@@ -110,6 +118,10 @@ export function resolveEsriBaseLayer(
   return (
     ESRI_BASE_LAYERS.find((layer) => layer.id === id) || ESRI_BASE_LAYERS[0]
   );
+}
+
+export function isLightEsriBaseLayer(id?: string): boolean {
+  return resolveEsriBaseLayer(id).isLight;
 }
 
 export function getEsriLayerConfigKey(

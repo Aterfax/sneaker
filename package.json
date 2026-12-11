@@ -21,7 +21,10 @@
   },
   "scripts": {
     "build": "yarn webpack build",
-    "start": "webpack serve --env=local --mode=development"
+    "start": "webpack serve --env=local --mode=development",
+    "add-map": "node scripts/add-map.js",
+    "check-maps": "node scripts/check-maps.js",
+    "validate": "./scripts/validate_local.sh"
   },
   "eslintConfig": {
     "extends": [

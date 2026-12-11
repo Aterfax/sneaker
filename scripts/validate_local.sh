@@ -6,6 +6,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+echo "== map consistency =="
+node scripts/check-maps.js || exit 1
+
 echo "== frontend build =="
 yarn build >/tmp/validate_frontend.log 2>&1 || { cat /tmp/validate_frontend.log; exit 1; }
 
@@ -35,7 +38,10 @@ EOF
 fi
 
 echo "== start server =="
-go run cmd/sneaker-server/main.go -config "$CONFIG_USED" -bind "127.0.0.1:7788" >/tmp/validate_server.log 2>&1 &
+# Build once and exec the binary directly: under `go run` the server is a
+# child process that can survive the trap's kill, orphaning it on the port.
+go build -o /tmp/validate_server_bin ./cmd/sneaker-server
+/tmp/validate_server_bin -config "$CONFIG_USED" -bind "127.0.0.1:7788" >/tmp/validate_server.log 2>&1 &
 SRV=$!
 sleep 3
 

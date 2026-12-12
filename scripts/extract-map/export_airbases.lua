@@ -31,7 +31,7 @@
 --   * world.getAirbases() also returns ships/FARPs — filter on category.
 --   * getParking() is WIP API (best effort, pcall-guarded).
 
-local DCSAB_PROBE_VERSION = "1.0"
+local DCSAB_PROBE_VERSION = "1.1"
 local dumped = false
 
 -- ---------------------------------------------------------------- utilities
@@ -43,33 +43,66 @@ local function f17(v)
   return tostring(v)
 end
 
-local lines = {}
+local lines = {}      -- drain queue
+local all_lines = {}  -- full snapshot (for the best-effort file channel)
 
 local function emit(...)
   local ok, line = pcall(string.format, ...)
   if not ok then line = "DCSAB;ERROR;fmt;" .. tostring(...) end
   lines[#lines + 1] = line
+  all_lines[#all_lines + 1] = line
 end
 
--- Write all accumulated lines to every channel that works.
-local function flush()
-  for _, line in ipairs(lines) do
-    pcall(env.info, line)
-  end
-  -- Best-effort direct file write (blocked by some sandboxes; harmless if it
-  -- fails — env.info/dcs.log is the primary channel).
-  local ok = pcall(function()
-    local path = "DCSAB_dump.txt"
-    local fh = assert(io.open(path, "a"))
+-- Output pacing: DCS's log system DROPS messages when env.info is called in a
+-- tight burst (observed 2026-12-12: ~19% loss + lost DCSAB;DONE line on a
+-- ~1700-line dump). Drain the queue in small paced batches via the mission
+-- timer instead of emitting everything at once.
+local BATCH = 25
+local INTERVAL = 0.25 -- seconds between batches (~100 lines/s)
+local draining = false
+
+local function drain()
+  if type(timer) ~= "table" or not timer.scheduleFunction then
+    -- No timer available: fall back to synchronous full drain (old behaviour).
     for _, line in ipairs(lines) do
-      fh:write(line, "\n")
+      pcall(env.info, line)
     end
-    fh:close()
-  end)
-  if not ok then
-    pcall(env.info, "DCSAB;ERROR;io_open;file write blocked by sandbox (env.info channel still works)")
+    lines = {}
+    draining = false
+    pcall(env.info, "DCSAB;DONE")
+    return
   end
-  lines = {}
+  local n = 0
+  while #lines > 0 and n < BATCH do
+    pcall(env.info, table.remove(lines, 1))
+    n = n + 1
+  end
+  if #lines > 0 then
+    timer.scheduleFunction(drain, {}, timer.getTime() + INTERVAL)
+  else
+    draining = false
+    -- Best-effort direct file write (blocked by some sandboxes; harmless if it
+    -- fails — env.info/dcs.log is the primary channel).
+    local ok = pcall(function()
+      local path = "DCSAB_dump.txt"
+      local fh = assert(io.open(path, "a"))
+      for _, line in ipairs(all_lines) do
+        fh:write(line, "\n")
+      end
+      fh:close()
+    end)
+    if not ok then
+      pcall(env.info, "DCSAB;ERROR;io_open;file write blocked by sandbox (env.info channel still works)")
+    end
+    pcall(env.info, "DCSAB;DONE")
+  end
+end
+
+-- Write all accumulated lines (paced; see drain()).
+local function flush()
+  if draining then return end
+  draining = true
+  drain()
 end
 
 local function err(context, msg)
@@ -205,7 +238,8 @@ local function dumpAll()
     if not okb then err("dumpAirbase", tostring(e)) end
   end
   flush()
-  pcall(env.info, "DCSAB;DONE")
+  -- NOTE: the DCSAB;DONE marker is emitted by the paced drain() when the
+  -- queue empties — do not emit it here (would duplicate / race ahead).
 end
 
 -- ---------------------------------------------------------------- entry points

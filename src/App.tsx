@@ -16,6 +16,7 @@ import { TheChannel } from "./dcs/maps/TheChannel";
 import { Nevada } from "./dcs/maps/Nevada";
 import { Afghanistan } from "./dcs/maps/Afghanistan";
 import { Kola } from "./dcs/maps/Kola";
+import { Germany } from "./dcs/maps/Germany";
 import { Server, serverStore } from "./stores/ServerStore";
 import { route } from "./util";
 
@@ -153,6 +154,8 @@ function ServerContainer({ serverName }: { serverName: string }) {
 	dcsMap = Afghanistan;
   } else if (refLat >= 62 && refLat <= 73 && refLng >= -4 && refLng <= 40) {
 	dcsMap = Kola;
+  } else if (refLat >= 47 && refLat <= 56 && refLng >= 5 && refLng <= 17) {
+    dcsMap = Germany;
   } else {
     console.log(refLat, refLng);
     return (

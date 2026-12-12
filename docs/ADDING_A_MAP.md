@@ -3,7 +3,7 @@
 Sneaker auto-detects which DCS map a server is running from the Tacview
 reference point (`ReferenceLatitude`/`ReferenceLongitude` on the global object)
 and matches it against decimal bounding boxes in `src/App.tsx`. Map support
-lives in four places that must stay in sync:
+lives in five places that must stay in sync:
 
 | Piece | Path | Purpose |
 | --- | --- | --- |
@@ -11,8 +11,11 @@ lives in four places that must stay in sync:
 | Map module | `src/dcs/maps/<Name>.ts` | `name`, `center` (initial view), `magDec`, airports |
 | Detection | `src/App.tsx` | Import + `refLat`/`refLng` bounding-box branch |
 | Notes | `map_sizes.txt` | Human-readable extent notes per map |
+| Registry | `src/dcs/mapRegistry.ts` | Exploration mode (`/explore`) listing |
 
-The scripts in this directory automate all four and keep them consistent.
+The scripts in this directory automate the first four and keep them consistent.
+The registry entry is manual (`add-map.js` does not touch it); `check-maps`
+warns when a map module is missing from it.
 
 ## 1. Scaffold the map
 

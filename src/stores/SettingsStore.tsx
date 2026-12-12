@@ -15,6 +15,7 @@ export type SettingsStoreData = {
     baseLayer?: EsriBaseLayerId;
     showLabelsOverlay?: boolean;
     showRoadsOverlay?: boolean;
+    showMapExtent?: boolean;
   };
 };
 
@@ -26,6 +27,7 @@ const DEFAULT_MAP_SETTINGS: SettingsStoreData["map"] = {
   baseLayer: DEFAULT_ESRI_BASE_LAYER,
   showLabelsOverlay: false,
   showRoadsOverlay: false,
+  showMapExtent: true,
 };
 
 export const settingsStore = create<SettingsStoreData>(() => {

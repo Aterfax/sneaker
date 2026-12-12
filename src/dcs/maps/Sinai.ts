@@ -5,5 +5,12 @@ export const Sinai: DCSMap = {
   name: "Sinai",
   center: [30, 32],
   magDec: 5,
+  // Extent source: detection box in src/App.tsx.
+  extent: {
+    minLat: 25,
+    maxLat: 34,
+    minLng: 27,
+    maxLng: 37,
+  },
   airports: convertRawAirBaseData(SinaiAirBases),
 };

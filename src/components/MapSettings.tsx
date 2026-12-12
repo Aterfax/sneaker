@@ -90,6 +90,26 @@ export function MapSettings(): JSX.Element {
         </label>
         <label className="flex flex-row items-center">
           <div className="flex flex-col">
+            <h3 className="font-bold select-none">Show Map Extent</h3>
+            <p className="text-sm text-gray-700 select-none">
+              Outlines the geographic extent of the current map.
+            </p>
+          </div>
+          <BigCheckbox
+            toggle={() =>
+              settingsStore.setState({
+                map: {
+                  ...mapSettings,
+                  showMapExtent: !mapSettings.showMapExtent,
+                },
+              })
+            }
+            checked={mapSettings.showMapExtent !== false}
+            className="ml-auto"
+          />
+        </label>
+        <label className="flex flex-row items-center">
+          <div className="flex flex-col">
             <h3 className="font-bold select-none">
               Previous Ping Display Count
             </h3>

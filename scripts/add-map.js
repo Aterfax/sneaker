@@ -191,6 +191,13 @@ export const ${mapName}: DCSMap = {
   name: "${mapName}",
   center: [${centerLat}, ${centerLng}],
   magDec: ${magDec},
+  // Extent source: detection box (--lat-min/--lat-max/--lng-min/--lng-max).
+  extent: {
+    minLat: ${opts.latMin},
+    maxLat: ${opts.latMax},
+    minLng: ${opts.lngMin},
+    maxLng: ${opts.lngMax},
+  },
   airports: convertRawAirBaseData(${mapName}AirBases),
 };
 `;

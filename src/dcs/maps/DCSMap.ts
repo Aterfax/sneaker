@@ -1,9 +1,19 @@
 import { RawAirbaseData } from "../../types/airbase";
 
+// Geographic extent of a map in decimal degrees. Drawn as an outline when the
+// "Show Map Extent" setting is enabled (Map Settings).
+export type MapExtent = {
+  minLat: number;
+  maxLat: number;
+  minLng: number;
+  maxLng: number;
+};
+
 export type DCSMap = {
   name: string;
   center: [number, number];
   magDec: number;
+  extent: MapExtent;
   airports: Array<Airport>;
 };
 

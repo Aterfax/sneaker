@@ -3,11 +3,12 @@
 
 // Consistency checks for DCS map support.
 //
-// Verifies that the four places map data lives stay in sync:
-//   - src/dcs/maps/*.ts        (module exists, export name matches file, imports resolve)
+// Verifies that the places map data lives stay in sync:
+//   - src/dcs/maps/*.ts        (module exists, export name matches file, imports resolve, declares extent)
 //   - src/data/airbases/*.json (valid JSON, entries match the RawAirbaseData shape)
 //   - src/App.tsx              (every map is imported; detection branches reference real maps)
 //   - map_sizes.txt            (every map is documented)
+//   - src/dcs/mapRegistry.ts   (every map is listed for the /explore picker)
 //
 // Structural problems (missing files, invalid JSON, bad shape, unknown map in a
 // branch) are errors and fail the run. Drift (orphaned data files, maps with no
@@ -28,6 +29,7 @@ const {
   AIRBASE_IMPORT_RE,
   EXPORT_RE,
   CENTER_RE,
+  EXTENT_RE,
 } = require("./maplib");
 
 const rel = (p) => path.relative(process.cwd(), p);
@@ -64,6 +66,12 @@ for (const file of mapFiles) {
 
   if (!CENTER_RE.test(src)) {
     warn(`${rel(path.join(MAPS_DIR, file))}: no "center: [lat, lng]" found`);
+  }
+
+  if (!EXTENT_RE.test(src)) {
+    warn(
+      `${rel(path.join(MAPS_DIR, file))}: no "extent" found (map extent outline will not render)`,
+    );
   }
 
   const airbaseMatch = src.match(AIRBASE_IMPORT_RE);

@@ -8,7 +8,7 @@ lives in five places that must stay in sync:
 | Piece | Path | Purpose |
 | --- | --- | --- |
 | Airbase data | `src/data/airbases/<name>.json` | Raw airbase export (see `src/types/airbase.ts`) |
-| Map module | `src/dcs/maps/<Name>.ts` | `name`, `center` (initial view), `magDec`, airports |
+| Map module | `src/dcs/maps/<Name>.ts` | `name`, `center` (initial view), `magDec`, `extent` (geographic bounds, drawn as an outline), airports |
 | Detection | `src/App.tsx` | Import + `refLat`/`refLng` bounding-box branch |
 | Notes | `map_sizes.txt` | Human-readable extent notes per map |
 | Registry | `src/dcs/mapRegistry.ts` | Exploration mode (`/explore`) listing |

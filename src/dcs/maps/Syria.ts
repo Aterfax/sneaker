@@ -6,11 +6,13 @@ export const Syria: DCSMap = {
   center: [35.57, 35.69],
   magDec: 5,
   // Extent source: DMS corner coords in map_sizes.txt.
-  extent: {
-    minLat: 31.965,
-    maxLat: 37.470556,
-    minLng: 29.485,
-    maxLng: 41.923333,
-  },
+  extents: [
+    {
+      minLat: 31.965,
+      maxLat: 37.470556,
+      minLng: 29.485,
+      maxLng: 41.923333,
+    },
+  ],
   airports: convertRawAirBaseData(SyriaAirBases),
 };

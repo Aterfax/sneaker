@@ -6,11 +6,13 @@ export const PersianGulf: DCSMap = {
   center: [26.10, 55.48],
   magDec: 2,
   // Extent source: DMS corner coords in map_sizes.txt.
-  extent: {
-    minLat: 21.87,
-    maxLat: 32.931944,
-    minLng: 46.593333,
-    maxLng: 63.984167,
-  },
+  extents: [
+    {
+      minLat: 21.87,
+      maxLat: 32.931944,
+      minLng: 46.593333,
+      maxLng: 63.984167,
+    },
+  ],
   airports: convertRawAirBaseData(PersianGulfAirBases),
 };

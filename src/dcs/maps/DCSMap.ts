@@ -1,6 +1,8 @@
 import { RawAirbaseData } from "../../types/airbase";
 
-// Geographic extent of a map in decimal degrees. Drawn as an outline when the
+// Geographic extent of a map in decimal degrees. Each map declares one
+// rectangle per extent region (currently exactly one apiece); the "All Maps"
+// fusion declares one per source map. Drawn as outlines when the
 // "Show Map Extent" setting is enabled (Map Settings).
 export type MapExtent = {
   minLat: number;
@@ -13,7 +15,7 @@ export type DCSMap = {
   name: string;
   center: [number, number];
   magDec: number;
-  extent: MapExtent;
+  extents: Array<MapExtent>;
   airports: Array<Airport>;
 };
 

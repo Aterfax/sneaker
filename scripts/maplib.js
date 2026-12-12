@@ -29,8 +29,8 @@ const AIRBASE_IMPORT_RE = /from "\.\.\/\.\.\/data\/airbases\/([\w-]+)\.json"/;
 const EXPORT_RE = /export const (\w+): DCSMap/;
 // center: [lat, lng], magDec: N,
 const CENTER_RE = /center:\s*\[\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\]/;
-// extent: { minLat: ..., maxLat: ..., minLng: ..., maxLng: ... },
-const EXTENT_RE = /extent:\s*\{/;
+// extents: [ { minLat: ..., maxLat: ..., minLng: ..., maxLng: ... } ],
+const EXTENT_RE = /extents:\s*\[/;
 
 function readFileOrNull(file) {
   try {

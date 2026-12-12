@@ -868,34 +868,35 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
     }
   }, [map]);
 
-  // Configure map extent outline
+  // Configure map extent outlines
   useEffect(() => {
     if (!map.current) return;
     const layer = map.current.getLayer("map-extent") as maptalks.VectorLayer;
     layer.removeGeometry(layer.getGeometries());
-    const { minLat, maxLat, minLng, maxLng } = dcsMap.extent;
-    layer.addGeometry(
-      new maptalks.Polygon(
-        [
-          [minLng, minLat],
-          [maxLng, minLat],
-          [maxLng, maxLat],
-          [minLng, maxLat],
-          [minLng, minLat],
-        ],
-        {
-          draggable: false,
-          visible: true,
-          editable: false,
-          symbol: {
-            lineColor: "#DC2626",
-            lineWidth: 2,
-            polygonFill: "#DC2626",
-            polygonOpacity: 0.05,
-          },
-        }
-      )
-    );
+    for (const { minLat, maxLat, minLng, maxLng } of dcsMap.extents) {
+      layer.addGeometry(
+        new maptalks.Polygon(
+          [
+            [minLng, minLat],
+            [maxLng, minLat],
+            [maxLng, maxLat],
+            [minLng, maxLat],
+            [minLng, minLat],
+          ],
+          {
+            draggable: false,
+            visible: true,
+            editable: false,
+            symbol: {
+              lineColor: "#DC2626",
+              lineWidth: 2,
+              polygonFill: "#DC2626",
+              polygonOpacity: 0.05,
+            },
+          }
+        )
+      );
+    }
   }, [map, dcsMap]);
 
   const mouseDownHandlerRef: MutableRefObject<null | maptalks.EvenableHandlerFun> =

@@ -4,7 +4,7 @@
 // Consistency checks for DCS map support.
 //
 // Verifies that the places map data lives stay in sync:
-//   - src/dcs/maps/*.ts        (module exists, export name matches file, imports resolve, declares extent)
+//   - src/dcs/maps/*.ts        (module exists, export name matches file, imports resolve, declares extents)
 //   - src/data/airbases/*.json (valid JSON, entries match the RawAirbaseData shape)
 //   - src/App.tsx              (every map is imported; detection branches reference real maps)
 //   - map_sizes.txt            (every map is documented)
@@ -70,7 +70,7 @@ for (const file of mapFiles) {
 
   if (!EXTENT_RE.test(src)) {
     warn(
-      `${rel(path.join(MAPS_DIR, file))}: no "extent" found (map extent outline will not render)`,
+      `${rel(path.join(MAPS_DIR, file))}: no "extents" found (map extent outlines will not render)`,
     );
   }
 

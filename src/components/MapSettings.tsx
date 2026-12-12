@@ -92,7 +92,7 @@ export function MapSettings(): JSX.Element {
           <div className="flex flex-col">
             <h3 className="font-bold select-none">Show Map Extent</h3>
             <p className="text-sm text-gray-700 select-none">
-              Outlines the geographic extent of the current map.
+              Outlines the geographic extents of the current map.
             </p>
           </div>
           <BigCheckbox

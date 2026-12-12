@@ -6,11 +6,13 @@ export const Afghanistan: DCSMap = {
   center: [33, 64],
   magDec: 3,
   // Extent source: detection box in src/App.tsx.
-  extent: {
-    minLat: 28,
-    maxLat: 39,
-    minLng: 60,
-    maxLng: 74,
-  },
+  extents: [
+    {
+      minLat: 28,
+      maxLat: 39,
+      minLng: 60,
+      maxLng: 74,
+    },
+  ],
   airports: convertRawAirBaseData(AfghanistanAirBases),
 };

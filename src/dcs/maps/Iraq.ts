@@ -6,11 +6,13 @@ export const Iraq: DCSMap = {
   center: [33, 45],
   magDec: 5,
   // Extent source: detection box in src/App.tsx.
-  extent: {
-    minLat: 29,
-    maxLat: 37,
-    minLng: 39,
-    maxLng: 51,
-  },
+  extents: [
+    {
+      minLat: 29,
+      maxLat: 37,
+      minLng: 39,
+      maxLng: 51,
+    },
+  ],
   airports: convertRawAirBaseData(IraqAirBases),
 };

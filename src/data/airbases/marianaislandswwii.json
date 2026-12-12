@@ -1,0 +1,365 @@
+{
+  "Agana": {
+    "callsign": "Agana",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Agana",
+      "life": 3600,
+      "typeName": "Agana"
+    },
+    "id": 1,
+    "point": [
+      13.480570510373,
+      144.78375440457,
+      78.599975585938
+    ],
+    "runways": [
+      {
+        "Name": 7,
+        "course": -1.2081466913223,
+        "length": 1351.6634024562,
+        "position": {
+          "x": -265.03125,
+          "y": 78.599975585938,
+          "z": -855.03356933594
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Orote": {
+    "callsign": "Orote",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Orote",
+      "life": 3600,
+      "typeName": "Orote"
+    },
+    "id": 2,
+    "point": [
+      13.439825959115,
+      144.63358199588,
+      25.000001907349
+    ],
+    "runways": [
+      {
+        "Name": 11,
+        "course": -1.9536345005035,
+        "length": 1346.3774415639,
+        "position": {
+          "x": -5113.7260742188,
+          "y": 25.000001907349,
+          "z": -17192.3515625
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Airfield 3": {
+    "callsign": "Airfield 3",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Airfield 3",
+      "life": 3600,
+      "typeName": "Airfield 3"
+    },
+    "id": 3,
+    "point": [
+      15.068688009698,
+      145.63126613072,
+      25.769714355469
+    ],
+    "runways": [
+      {
+        "Name": 10,
+        "course": -1.6919275522232,
+        "length": 757.41265120758,
+        "position": {
+          "x": 174464.5625,
+          "y": 25.769714355469,
+          "z": 91676.0625
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Charon Kanoa": {
+    "callsign": "Charon Kanoa",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Charon Kanoa",
+      "life": 3600,
+      "typeName": "Charon Kanoa"
+    },
+    "id": 4,
+    "point": [
+      15.156408020954,
+      145.70281643676,
+      3.2210066318512
+    ],
+    "runways": [
+      {
+        "Name": 3,
+        "course": -0.59455937147141,
+        "length": 1116.5550459789,
+        "position": {
+          "x": 184643.734375,
+          "y": 3.2210066318512,
+          "z": 99390.1875
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Gurguan Point": {
+    "callsign": "Gurguan Point",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Gurguan Point",
+      "life": 3600,
+      "typeName": "Gurguan Point"
+    },
+    "id": 5,
+    "point": [
+      15.002242729021,
+      145.59428185507,
+      85.399353027344
+    ],
+    "runways": [
+      {
+        "Name": 9,
+        "course": -1.5953004360199,
+        "length": 972.50289795745,
+        "position": {
+          "x": 167172.15625,
+          "y": 85.399353027344,
+          "z": 87766.53125
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Isley": {
+    "callsign": "Isley",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Isley",
+      "life": 3600,
+      "typeName": "Isley"
+    },
+    "id": 6,
+    "point": [
+      15.11995904168,
+      145.72239915037,
+      58.338886260986
+    ],
+    "runways": [
+      {
+        "Name": 9,
+        "course": -1.5978457927704,
+        "length": 811.70542651331,
+        "position": {
+          "x": 180112.40625,
+          "y": 58.338886260986,
+          "z": 101538.2265625
+        },
+        "width": 60
+      }
+    ]
+  },
+  "Kagman": {
+    "callsign": "Kagman",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Kagman",
+      "life": 3600,
+      "typeName": "Kagman"
+    },
+    "id": 7,
+    "point": [
+      15.167955482239,
+      145.768807509,
+      70.000068664551
+    ],
+    "runways": [
+      {
+        "Name": 9,
+        "course": -1.5881249904633,
+        "length": 1011.7456518541,
+        "position": {
+          "x": 185395.859375,
+          "y": 70.000068664551,
+          "z": 106655.921875
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Marpi": {
+    "callsign": "Marpi",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Marpi",
+      "life": 3600,
+      "typeName": "Marpi"
+    },
+    "id": 8,
+    "point": [
+      15.28335933455,
+      145.80921450329,
+      45.249900817871
+    ],
+    "runways": [
+      {
+        "Name": 11,
+        "course": -1.9645335674286,
+        "length": 783.56653731836,
+        "position": {
+          "x": 197999.4375,
+          "y": 45.249900817871,
+          "z": 110912.125
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Rota": {
+    "callsign": "Rota",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Rota",
+      "life": 3600,
+      "typeName": "Rota"
+    },
+    "id": 9,
+    "point": [
+      14.17485135792,
+      145.23727951673,
+      181.40266418457
+    ],
+    "runways": [
+      {
+        "Name": 9,
+        "course": -1.6104227304459,
+        "length": 1028.4362327612,
+        "position": {
+          "x": 75890.578125,
+          "y": 181.40266418457,
+          "z": 48691.2890625
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Ushi": {
+    "callsign": "Ushi",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Ushi",
+      "life": 3600,
+      "typeName": "Ushi"
+    },
+    "id": 10,
+    "point": [
+      15.078849654478,
+      145.63214123527,
+      25.203788757324
+    ],
+    "runways": [
+      {
+        "Name": 9,
+        "course": -1.6589218378067,
+        "length": 985.14301864591,
+        "position": {
+          "x": 175590.5,
+          "y": 25.203788757324,
+          "z": 91892.8515625
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Pagan": {
+    "callsign": "Pagan",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Pagan",
+      "life": 3600,
+      "typeName": "Pagan"
+    },
+    "id": 11,
+    "point": [
+      18.124433224428,
+      145.76196864034,
+      15.000007629395
+    ],
+    "runways": [
+      {
+        "Name": 11,
+        "course": -1.7729068994522,
+        "length": 647.4598661718,
+        "position": {
+          "x": 512458.3125,
+          "y": 15.000007629395,
+          "z": 107751.828125
+        },
+        "width": 20
+      }
+    ]
+  }
+}

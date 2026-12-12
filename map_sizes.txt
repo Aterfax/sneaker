@@ -8,3 +8,4 @@ TheChannel: N51°30'58", W0°5'17" - N49°43'0", E3°25'17" (49-52, -1-4)
 PersianGulf: N32°55'55", E46°35'36" - N21°52'12", E63°59'3" (21-33, 46-64)
 Germany: (47..56, 5..17) [decimal box, added by scripts/add-map.js; add DMS corner coords if known]
 Iraq: (29..37, 39..51) [decimal box, added by scripts/add-map.js; add DMS corner coords if known]
+MarianasWWII: (13-18, 144-146) [airbase extent; no detection branch - coordinate detection cannot distinguish it from Marianas]

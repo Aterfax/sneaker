@@ -18,6 +18,7 @@ import { Afghanistan } from "./dcs/maps/Afghanistan";
 import { Kola } from "./dcs/maps/Kola";
 import { Germany } from "./dcs/maps/Germany";
 import { Iraq } from "./dcs/maps/Iraq";
+import { MarianasWWII } from "./dcs/maps/MarianasWWII";
 import { Server, serverStore } from "./stores/ServerStore";
 import { route } from "./util";
 

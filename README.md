@@ -58,6 +58,7 @@ Sneaker features a built-in Discord integration which provides basic server info
 ## Documentation
 
 - [API](/docs/API.md) provides information on the internal Sneaker API.
+- [Maps](/docs/MAPS.md) lists the supported DCS maps and describes map exploration mode.
 
 ## Web UI
 
@@ -74,3 +75,11 @@ A BRAA line can be drawn by right-clicking anywhere on the map and dragging. Add
 ### Mission Timer & Hack Timers
 
 The mission timer is available in the bottom left corner. Clicking on the timer will create a new hack timer which will display above. 
+
+### Map exploration
+
+Any supported map can be explored without connecting to a live server: browse to `/explore` (or click "Explore maps" on the server-select screen) and pick a map. Map views show the map's airbases and support the BRAA and draw tools above. The "All Maps" entry fuses every map's airbases into a single view. See [Maps](/docs/MAPS.md) for the supported map list.
+
+### Map extents
+
+Map Settings → "Show Map Extent" (on by default) outlines the geographic extent of the current map on the map view.

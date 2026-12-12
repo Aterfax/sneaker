@@ -30,6 +30,11 @@ Do not commit extracted data files. Tooling (this directory) may be committed.
 
 ## Workflow (validated end-to-end on Marianas, DCS 2.9.33, Dec 2026)
 
+Reusability check: the same probe mission + parser ran unmodified against
+Caucasus (free map) — 21/21 airbases matched the tracked `caucasus.json`
+within float noise (max course drift 0.00066°, length 1.8 cm), confirming
+the pipeline is map-agnostic.
+
 The mechanism that works is a **mission with a DO SCRIPT trigger** — the mission
 environment is the only place where the probe reliably runs on a dedicated server.
 (Scripts/Hooks files load at server startup but **never receive mission-lifecycle

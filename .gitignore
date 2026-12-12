@@ -20,3 +20,5 @@ yarn-error.log*
 cmd/sneaker-server/resource.syso
 build/*
 !build/.gitkeep
+/extracted-data/
+__pycache__/

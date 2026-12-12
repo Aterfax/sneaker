@@ -1,0 +1,772 @@
+{
+  "Al-Asad Airbase": {
+    "callsign": "Al-Asad Airbase",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Al-Asad Airbase",
+      "life": 3600,
+      "typeName": "Al-Asad Airbase"
+    },
+    "id": 1,
+    "point": [
+      33.781070361046,
+      42.407292937235,
+      173.11897277832
+    ],
+    "runways": [
+      {
+        "Name": 9,
+        "course": -1.5695415735245,
+        "length": 3767.3784581638,
+        "position": {
+          "x": 60818.75,
+          "y": 173.11897277832,
+          "z": -165901.171875
+        },
+        "width": 60
+      },
+      {
+        "Name": 27,
+        "course": -1.5707041025162,
+        "length": 3767.3784581638,
+        "position": {
+          "x": 61720.86328125,
+          "y": 173.11897277832,
+          "z": -163359.25
+        },
+        "width": 60
+      }
+    ]
+  },
+  "Baghdad International Airport": {
+    "callsign": "Baghdad International Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Baghdad International Airport",
+      "life": 3600,
+      "typeName": "Baghdad International Airport"
+    },
+    "id": 2,
+    "point": [
+      33.267636613305,
+      44.217886459161,
+      29.151197433472
+    ],
+    "runways": [
+      {
+        "Name": 15,
+        "course": -2.6259503364563,
+        "length": 2990.4577906439,
+        "position": {
+          "x": -142.0771484375,
+          "y": 29.151197433472,
+          "z": 159.87451171875
+        },
+        "width": 60
+      },
+      {
+        "Name": 33,
+        "course": -2.6257264614105,
+        "length": 2990.4577906439,
+        "position": {
+          "x": 1224.35546875,
+          "y": 29.151197433472,
+          "z": 1683.4157714844
+        },
+        "width": 60
+      }
+    ]
+  },
+  "Mosul International Airport": {
+    "callsign": "Mosul International Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Mosul International Airport",
+      "life": 3600,
+      "typeName": "Mosul International Airport"
+    },
+    "id": 3,
+    "point": [
+      36.315016927184,
+      43.143027968416,
+      226.13436889648
+    ],
+    "runways": [
+      {
+        "Name": 15,
+        "course": -2.7692446708679,
+        "length": 2044.672366464,
+        "position": {
+          "x": 339469.375,
+          "y": 226.13436889648,
+          "z": -94071.1328125
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Erbil International Airport": {
+    "callsign": "Erbil International Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Erbil International Airport",
+      "life": 3600,
+      "typeName": "Erbil International Airport"
+    },
+    "id": 4,
+    "point": [
+      36.258346243316,
+      43.94714629154,
+      373.68139648438
+    ],
+    "runways": [
+      {
+        "Name": 18,
+        "course": 3.1246001720428,
+        "length": 4445.8917792118,
+        "position": {
+          "x": 330838.3125,
+          "y": 373.68139648438,
+          "z": -22360.119140625
+        },
+        "width": 60
+      },
+      {
+        "Name": 36,
+        "course": -2.659946680069,
+        "length": 4445.8917792118,
+        "position": {
+          "x": 330754.09375,
+          "y": 373.68139648438,
+          "z": -20891.798828125
+        },
+        "width": 60
+      }
+    ]
+  },
+  "Bashur Airport": {
+    "callsign": "Bashur Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Bashur Airport",
+      "life": 3600,
+      "typeName": "Bashur Airport"
+    },
+    "id": 5,
+    "point": [
+      36.540088661994,
+      44.333529446039,
+      610.86248779297
+    ],
+    "runways": [
+      {
+        "Name": 13,
+        "course": -2.4240980148315,
+        "length": 1605.2169926089,
+        "position": {
+          "x": 363380.0625,
+          "y": 610.86248779297,
+          "z": 13139.525390625
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Qayyarah Airfield West": {
+    "callsign": "Qayyarah Airfield West",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Qayyarah Airfield West",
+      "life": 3600,
+      "typeName": "Qayyarah Airfield West"
+    },
+    "id": 6,
+    "point": [
+      35.778104244046,
+      43.114841933697,
+      219.6791229248
+    ],
+    "runways": [
+      {
+        "Name": 15,
+        "course": -2.6806254386902,
+        "length": 3042.1967378583,
+        "position": {
+          "x": 279543.9375,
+          "y": 219.6791229248,
+          "z": -97449.578125
+        },
+        "width": 60
+      }
+    ]
+  },
+  "Sulaimaniyah International Airport": {
+    "callsign": "Sulaimaniyah International Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Sulaimaniyah International Airport",
+      "life": 3600,
+      "typeName": "Sulaimaniyah International Airport"
+    },
+    "id": 7,
+    "point": [
+      35.570506124024,
+      45.302468286783,
+      740.56469726562
+    ],
+    "runways": [
+      {
+        "Name": 13,
+        "course": -2.316611289978,
+        "length": 3095.7684349215,
+        "position": {
+          "x": 255225.71875,
+          "y": 740.56469726562,
+          "z": 100814.4375
+        },
+        "width": 60
+      }
+    ]
+  },
+  "Balad Airbase": {
+    "callsign": "Balad Airbase",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Balad Airbase",
+      "life": 3600,
+      "typeName": "Balad Airbase"
+    },
+    "id": 8,
+    "point": [
+      33.952586408149,
+      44.3595048199,
+      44.000045776367
+    ],
+    "runways": [
+      {
+        "Name": 14,
+        "course": -2.5483291149139,
+        "length": 2585.3357607839,
+        "position": {
+          "x": 75938.0703125,
+          "y": 44.000045776367,
+          "z": 13806.166015625
+        },
+        "width": 65
+      },
+      {
+        "Name": 32,
+        "course": -2.1991250514984,
+        "length": 2585.3357607839,
+        "position": {
+          "x": 75134,
+          "y": 44.000045776367,
+          "z": 13001.321289062
+        },
+        "width": 65
+      }
+    ]
+  },
+  "Al-Taji Airport": {
+    "callsign": "Al-Taji Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Al-Taji Airport",
+      "life": 3600,
+      "typeName": "Al-Taji Airport"
+    },
+    "id": 9,
+    "point": [
+      33.517000291989,
+      44.259247612424,
+      35.315021514893
+    ],
+    "runways": [
+      {
+        "Name": 34,
+        "course": 0.32796639204025,
+        "length": 1573.3831377271,
+        "position": {
+          "x": 29547.01171875,
+          "y": 35.315021514893,
+          "z": 3272.6284179688
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Kirkuk International Airport": {
+    "callsign": "Kirkuk International Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Kirkuk International Airport",
+      "life": 3600,
+      "typeName": "Kirkuk International Airport"
+    },
+    "id": 10,
+    "point": [
+      35.476630768429,
+      44.337932713787,
+      313.00030517578
+    ],
+    "runways": [
+      {
+        "Name": 13,
+        "course": -2.3329493999481,
+        "length": 1710.8522577011,
+        "position": {
+          "x": 245433.734375,
+          "y": 313.00030517578,
+          "z": 12825.298828125
+        },
+        "width": 45
+      },
+      {
+        "Name": 31,
+        "course": -2.5439383983612,
+        "length": 1710.8522577011,
+        "position": {
+          "x": 245155.5625,
+          "y": 313.00030517578,
+          "z": 13520.232421875
+        },
+        "width": 45
+      }
+    ]
+  },
+  "K1 Base": {
+    "callsign": "K1 Base",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "K1 Base",
+      "life": 3600,
+      "typeName": "K1 Base"
+    },
+    "id": 11,
+    "point": [
+      35.518198088928,
+      44.27926058737,
+      293.41192626953
+    ],
+    "runways": [
+      {
+        "Name": 14,
+        "course": -2.4653079509735,
+        "length": 1525.2142750037,
+        "position": {
+          "x": 250080,
+          "y": 293.41192626953,
+          "z": 7392.0068359375
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Al-Sahra Airport": {
+    "callsign": "Al-Sahra Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Al-Sahra Airport",
+      "life": 3600,
+      "typeName": "Al-Sahra Airport"
+    },
+    "id": 12,
+    "point": [
+      34.676326600432,
+      43.529009055047,
+      130.30488586426
+    ],
+    "runways": [
+      {
+        "Name": 14,
+        "course": -2.5002200603485,
+        "length": 2311.1404097662,
+        "position": {
+          "x": 157133.34375,
+          "y": 130.30488586426,
+          "z": -61804.7109375
+        },
+        "width": 45
+      },
+      {
+        "Name": 32,
+        "course": -2.5002791881561,
+        "length": 2311.1404097662,
+        "position": {
+          "x": 158482.140625,
+          "y": 130.30488586426,
+          "z": -60315.2734375
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Al-Taquddum Airport": {
+    "callsign": "Al-Taquddum Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Al-Taquddum Airport",
+      "life": 3600,
+      "typeName": "Al-Taquddum Airport"
+    },
+    "id": 13,
+    "point": [
+      33.346036835017,
+      43.584803434161,
+      79.242324829102
+    ],
+    "runways": [
+      {
+        "Name": 12,
+        "course": -2.0972876548767,
+        "length": 2961.9208262824,
+        "position": {
+          "x": 9716.6650390625,
+          "y": 79.242324829102,
+          "z": -58133.30859375
+        },
+        "width": 60
+      },
+      {
+        "Name": 30,
+        "course": -2.0973315238953,
+        "length": 2961.9208262824,
+        "position": {
+          "x": 9464.6708984375,
+          "y": 79.242324829102,
+          "z": -58416.51953125
+        },
+        "width": 60
+      }
+    ]
+  },
+  "Al-Salam Airbase": {
+    "callsign": "Al-Salam Airbase",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Al-Salam Airbase",
+      "life": 3600,
+      "typeName": "Al-Salam Airbase"
+    },
+    "id": 14,
+    "point": [
+      33.287275487508,
+      44.488032783503,
+      23.256319046021
+    ],
+    "runways": [
+      {
+        "Name": 15,
+        "course": -2.5577170848846,
+        "length": 2194.7321830615,
+        "position": {
+          "x": 2262.8547363281,
+          "y": 23.256319046021,
+          "z": 25199.400390625
+        },
+        "width": 60
+      }
+    ]
+  },
+  "H-2 Airbase": {
+    "callsign": "H-2 Airbase",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "H-2 Airbase",
+      "life": 3600,
+      "typeName": "H-2 Airbase"
+    },
+    "id": 15,
+    "point": [
+      33.363763753745,
+      40.586066869404,
+      631.08557128906
+    ],
+    "runways": [
+      {
+        "Name": 16,
+        "course": -2.8808512687683,
+        "length": 1718.043994136,
+        "position": {
+          "x": 19432.74609375,
+          "y": 631.08557128906,
+          "z": -338310.09375
+        },
+        "width": 45
+      },
+      {
+        "Name": 34,
+        "course": -2.0079972743988,
+        "length": 1718.043994136,
+        "position": {
+          "x": 19796.423828125,
+          "y": 631.08557128906,
+          "z": -336760.1875
+        },
+        "width": 45
+      }
+    ]
+  },
+  "H-3 Main Airbase": {
+    "callsign": "H-3 Main Airbase",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "H-3 Main Airbase",
+      "life": 3600,
+      "typeName": "H-3 Main Airbase"
+    },
+    "id": 16,
+    "point": [
+      32.940568097901,
+      39.733777541448,
+      774.86737060547
+    ],
+    "runways": [
+      {
+        "Name": 11,
+        "course": -2.004723072052,
+        "length": 2427.4044350493,
+        "position": {
+          "x": -23566.033203125,
+          "y": 774.86737060547,
+          "z": -419184.71875
+        },
+        "width": 45
+      },
+      {
+        "Name": 29,
+        "course": -1.1841289997101,
+        "length": 2427.4044350493,
+        "position": {
+          "x": -25170.9453125,
+          "y": 774.86737060547,
+          "z": -419277.96875
+        },
+        "width": 45
+      }
+    ]
+  },
+  "H-3 Southwest Airbase": {
+    "callsign": "H-3 Southwest Airbase",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "H-3 Southwest Airbase",
+      "life": 3600,
+      "typeName": "H-3 Southwest Airbase"
+    },
+    "id": 17,
+    "point": [
+      32.74812146418,
+      39.593540286645,
+      807.22985839844
+    ],
+    "runways": [
+      {
+        "Name": 10,
+        "course": -2.1635637283325,
+        "length": 1756.5456252996,
+        "position": {
+          "x": -44250.4765625,
+          "y": 807.22985839844,
+          "z": -433791.28125
+        },
+        "width": 45
+      }
+    ]
+  },
+  "H-3 Northwest Airbase": {
+    "callsign": "H-3 Northwest Airbase",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "H-3 Northwest Airbase",
+      "life": 3600,
+      "typeName": "H-3 Northwest Airbase"
+    },
+    "id": 18,
+    "point": [
+      33.081532499175,
+      39.586629117505,
+      777.68298339844
+    ],
+    "runways": [
+      {
+        "Name": 12,
+        "course": -2.1805901527405,
+        "length": 2056.3024556973,
+        "position": {
+          "x": -7285.6982421875,
+          "y": 777.68298339844,
+          "z": -432419.125
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Al-Kut Airport": {
+    "callsign": "Al-Kut Airport",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Al-Kut Airport",
+      "life": 3600,
+      "typeName": "Al-Kut Airport"
+    },
+    "id": 19,
+    "point": [
+      32.48775700507,
+      45.743050577687,
+      12.070637702942
+    ],
+    "runways": [
+      {
+        "Name": 11,
+        "course": -1.8889204263687,
+        "length": 2504.1714260203,
+        "position": {
+          "x": -85732.0078125,
+          "y": 12.070637702942,
+          "z": 143281.71875
+        },
+        "width": 45
+      },
+      {
+        "Name": 29,
+        "course": -1.8887122869492,
+        "length": 2504.1714260203,
+        "position": {
+          "x": -86053.7265625,
+          "y": 12.070637702942,
+          "z": 143339.453125
+        },
+        "width": 45
+      }
+    ]
+  },
+  "Kharg Airfield": {
+    "callsign": "Kharg Airfield",
+    "cat": 4,
+    "desc": {
+      "_origin": "",
+      "attributes": {
+        "Airfields": true
+      },
+      "category": 0,
+      "displayName": "Kharg Airfield",
+      "life": 3600,
+      "typeName": "Kharg Airfield"
+    },
+    "id": 20,
+    "point": [
+      29.267416584908,
+      50.314696738816,
+      5.0000042915344
+    ],
+    "runways": [
+      {
+        "Name": 13,
+        "course": -2.3019549846649,
+        "length": 1993.1275894278,
+        "position": {
+          "x": -431393.78125,
+          "y": 5.0000042915344,
+          "z": 589714.1875
+        },
+        "width": 45
+      }
+    ]
+  }
+}

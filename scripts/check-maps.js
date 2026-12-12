@@ -223,6 +223,18 @@ for (const name of maps.keys()) {
   }
 }
 
+// --- map registry (exploration mode) ---------------------------------------------------------------
+
+// src/dcs/mapRegistry.ts lists every map for the /explore picker. It lives
+// outside src/dcs/maps/ so the module scan above does not treat it as a map.
+const registryText =
+  readFileOrNull(path.join(MAPS_DIR, "..", "mapRegistry.ts")) || "";
+for (const name of maps.keys()) {
+  if (!registryText.includes(name)) {
+    warn(`map "${name}" is not listed in src/dcs/mapRegistry.ts (missing from /explore)`);
+  }
+}
+
 // --- report ----------------------------------------------------------------------------------------
 
 if (warnings.length > 0) {

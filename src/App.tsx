@@ -21,6 +21,7 @@ import { Iraq } from "./dcs/maps/Iraq";
 import { MarianasWWII } from "./dcs/maps/MarianasWWII";
 import { Server, serverStore } from "./stores/ServerStore";
 import { route } from "./util";
+import { ExploreMapView, MapExplorer } from "./components/MapExplorer";
 
 type ServerMetadata = {
   name: string;
@@ -65,6 +66,12 @@ function ServerConnectModal() {
     >
       <div className="flex flex-row items-center p-2 border-b border-gray-400">
         <div className="text-2xl">Select Server</div>
+        <Link
+          to="/explore"
+          className="ml-auto border bg-blue-100 border-blue-300 p-1 rounded-sm shadow-sm text-sm hover:bg-blue-200"
+        >
+          Explore maps
+        </Link>
       </div>
       <div className="flex flex-row p-2 h-full">
         {loading && (
@@ -178,6 +185,14 @@ function App() {
     <div className="bg-gray-700 max-w-full max-h-full w-full h-full">
       <Switch>
         <Route exact path="/" component={ServerConnectModal} />
+        <Route exact path="/explore" component={MapExplorer} />
+        <Route
+          exact
+          path="/explore/:mapId"
+          render={({ match: { params: { mapId } } }) => (
+            <ExploreMapView mapId={mapId} />
+          )}
+        />
         <Route
           exact
           path="/servers/:serverName"

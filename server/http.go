@@ -5,6 +5,7 @@ import (
 	"errors"
 	"log"
 	"net/http"
+	"net/url"
 	"sync"
 	"time"
 
@@ -86,7 +87,7 @@ func getGroundUnitModes(config *TacViewServerConfig) []string {
 }
 
 func (h *httpServer) ensureServer(w http.ResponseWriter, r *http.Request) *TacViewServerConfig {
-	serverName := chi.URLParam(r, "serverName")
+	serverName := serverNameParam(r)
 
 	var server *TacViewServerConfig
 	for _, checkServer := range h.config.Servers {
@@ -120,6 +121,20 @@ func (h *httpServer) getServer(w http.ResponseWriter, r *http.Request) {
 
 var errNoServerFound = errors.New("no server by that name was found")
 
+// serverNameParam returns the {serverName} route parameter, percent-decoded.
+// chi v5.5.0 matches routes against r.URL.RawPath when Go populates it (which
+// it does for request paths containing characters Go escapes by default, e.g.
+// parentheses — common in DCS server names), and in that case URLParam hands
+// back the still-percent-encoded segment. Decode so config lookups match
+// regardless of how the client encoded the name.
+func serverNameParam(r *http.Request) string {
+	name := chi.URLParam(r, "serverName")
+	if decoded, err := url.PathUnescape(name); err == nil {
+		return decoded
+	}
+	return name
+}
+
 func (h *httpServer) getOrCreateSession(serverName string) (*serverSession, error) {
 	h.Lock()
 	defer h.Unlock()
@@ -152,7 +167,7 @@ func (h *httpServer) getOrCreateSession(serverName string) (*serverSession, erro
 
 // Streams events for a given server
 func (h *httpServer) streamServerEvents(w http.ResponseWriter, r *http.Request) {
-	session, err := h.getOrCreateSession(chi.URLParam(r, "serverName"))
+	session, err := h.getOrCreateSession(serverNameParam(r))
 	if err != nil {
 		if err == errNoServerFound {
 			gores.Error(w, 404, "server not found")

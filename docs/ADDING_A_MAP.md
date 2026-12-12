@@ -98,3 +98,46 @@ Then connect to a server running the new map and confirm:
 2. Airports render from the airbase data.
 3. BRAA bearings look right (this is where `magDec` matters).
 4. Bullseye/coords behave as expected for the map's extent.
+
+## 5. Extracting airbase data from a live DCS server
+
+The authoritative source for airbase positions/runways is the running game
+itself, not static terrain files. `scripts/extract-map/` contains the full
+pipeline (see its README for details):
+
+| Tool | Role |
+| --- | --- |
+| `export_airbases.lua` | Runtime probe: dumps `DCSAB;...` lines (airbases, runways, parking, desc) via `env.info` → DCS log |
+| `make_probe_miz.py` | Builds a minimal `.miz` whose mission-start DO SCRIPT trigger runs the probe (the delivery mechanism that works on dedicated servers; `--unit` parks a jet for e2e tests) |
+| `parse_extract.py` | `parse` (log → raw JSON), `convert` (raw → `RawAirbaseData` shape matching `src/data/airbases/*.json`), `compare` (fresh vs tracked) |
+| `wmm_declination.py` | WMM magnetic declination for the map center → the `magDec` value |
+| `WMM.COF` | WMM-2025 coefficients (NOAA) |
+
+Workflow for a new map:
+
+1. Run a DCS server with the target terrain (the Docker stack in
+   `Gits/DCS-World-Dedicated-Server-Docker` works: set `DCSMODULES` in `.env`).
+2. Generate the probe mission, deliver it, set `resume_mode = 1` in the
+   server's `Config/serverSettings.lua` (bare `cfg = { ... }` global
+   assignment; mission-list entries need the `.miz` extension) — the sim
+   then auto-resumes and the probe fires with no intervention.
+3. Collect the `DCSAB;` lines from `Logs/dcs.log`, then
+   `parse → convert → compare`.
+4. Feed the converted JSON to `add-map.js --airbases`, or (as with Marianas)
+   replace the tracked `src/data/airbases/<name>.json` when the fresh data is
+   authoritative. Live-server data wins over stale tracked exports; investigate
+   every diff (e.g. DCS data changes between versions).
+5. Compute `magDec` with `wmm_declination.py <center-lat> <center-lng>`
+   (app convention: `bearing = true_bearing + magDec`, magDec = +D,
+   east-positive) and set it in `src/dcs/maps/<Name>.ts`.
+
+Field mapping (probe → `RawAirbaseData`): `callsign` ← `getCallsign()`,
+`point` ← `coord.LOtoLL(getPoint())` as `[lat, lon, elev_m]`,
+`runways[].course` ← `getRunways()` course (**radians, negative** — keep the
+tracked-data convention), `Name` is the magnetic designator. ATC frequencies
+are not available at runtime (parse `Mods/terrains/<Theatre>/Beacons.lua`
+offline); `world.getAirbases()` includes ships/FARPs (filter by `cat`).
+
+**Data policy**: freshly extracted map data is Eagle Dynamics IP — keep raw
+extractions in the gitignored `extracted-data/` directory; only tooling and
+deliberately-adopted tracked data are committed.
